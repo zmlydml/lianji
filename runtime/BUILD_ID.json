@@ -1,0 +1,48 @@
+{
+  "build_id": "v0.2.0",
+  "app": "蛊仙传",
+  "server_pkg": "青茅山_v0.2.0.zip",
+  "android_pkg": "安卓_v0.2.0.zip",
+  "default_ws": "ws://8.138.91.66:8787",
+  "required_intents": [
+    "stall_list",
+    "stall_add",
+    "stall_buy",
+    "stall_cancel",
+    "gu_refine",
+    "refine_start",
+    "battle_start",
+    "battle_action",
+    "world_chat",
+    "friend_add",
+    "friend_accept",
+    "friend_reject",
+    "chat",
+    "killmove_set",
+    "killmove_deduce_start",
+    "killmove_name",
+    "killmove_delete",
+    "gu_craft",
+    "accept_task",
+    "submit_task",
+    "hello",
+    "gift_open",
+    "hotfix_query"
+  ],
+  "说明": "v0.2.0：UI 大版本整合发版。双皮肤（暗黑厚涂 / A 档像素）、方格 15 列、地块贴图 6 批、商家城 32×32 + 铁家城 15×15 换城、赤龙江 L 形改道、羊家左移 / 商家城下移、12 大寨石墙外层、两座大城全部贴图与 3×3 整体剪影，全部内置在 APK assets；默认仍是原版皮肤，玩家在设置里切换即生效。主版本由发布者显式从 v0.1 提升到 v0.2，patch 归 0。",
+  "base": "v0.2",
+  "patch": 0,
+  "version_rule": "主版本 v0.1 固定；每次热更新 patch+1（v0.1.1 → v0.1.2 …）；前两位由发布者显式提升",
+  "hotfix": {
+    "endpoint": "/hotfix/manifest.json",
+    "min_native": 16,
+    "sign_alg": "SHA256withRSA"
+  },
+  "版本提升记录": {
+    "日期": "2026-12-09",
+    "从": "v0.1.5",
+    "到": "v0.2.0",
+    "依据": "用户「最后把游戏版本号变为 0.2.0」",
+    "version_rule": "主版本显式提升，patch 归零"
+  }
+}

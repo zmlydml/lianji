@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "note": "D 档 / 6b 内置 assets 确定性规则基线；主防线是 APK 签名指纹，热更文件另由 RSA 链保证",
+  "files": [
+    {
+      "path": "engine.js",
+      "sha256": "d5d6201a070e87c7a2bca712d03d3b16226c300f8e4a37454512a33f8c52450e"
+    },
+    {
+      "path": "自创蛊_算法.js",
+      "sha256": "86eab9df838f9995923f147f03bdb90387d0c950ea17ce93b710bc3341d00988"
+    }
+  ]
+}

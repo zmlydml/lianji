@@ -1,0 +1,87 @@
+@echo off
+chcp 936 >nul 2>nul
+cd /d "%~dp0"
+title 蛊仙传 - 启动服务端并打开客户端
+echo ============================================================
+echo   蛊仙传 / 青茅山  -  一键启动并打开客户端   BUILD_ID: 3m
+echo   会弹出一个服务端窗口，请保持它开着，不要关
+echo ============================================================
+echo.
+
+REM ---- 前置检查（与 启动服务端.bat 同一套）----
+where node >nul 2>nul
+if errorlevel 1 goto :nonode
+set "NV="
+for /f "delims=" %%v in ('node -v 2^>nul') do set "NV=%%v"
+node -e "require('node:sqlite')" >nul 2>nul
+if errorlevel 1 goto :oldnode
+if not exist "server\index.js" goto :nofile
+if not exist "engine.js" goto :nofile
+if not exist "BUILD_ID.json" echo [!] 缺 BUILD_ID.json，服务端会按内置 3m 契约启动（建议整包覆盖）
+if not exist "server\data" mkdir "server\data" 2>nul
+echo [OK] Node %NV%  -  关键文件与存档目录就绪
+echo.
+
+REM ---- 已有服务端在跑就不重复启动，避免 EADDRINUSE ----
+set "BUSY="
+netstat -ano -p tcp 2>nul | findstr ":8787" | findstr "LISTENING" >nul 2>nul
+if not errorlevel 1 set "BUSY=1"
+if defined BUSY goto :already
+echo 正在启动服务端（新窗口，不最小化，出错能直接看见）...
+start "蛊仙传服务端 - 请勿关闭" cmd /c "node server\index.js & echo. & echo [服务端已退出] 按任意键关闭本窗口 & pause >nul"
+REM 等服务端真正监听再开浏览器（标签式循环，不用括号块）
+set "TRY=0"
+:wait
+set /a TRY+=1
+ping -n 2 127.0.0.1 >nul 2>nul
+netstat -ano -p tcp 2>nul | findstr ":8787" | findstr "LISTENING" >nul 2>nul
+if not errorlevel 1 goto :ready
+if %TRY% GEQ 10 goto :notready
+goto :wait
+:ready
+echo [OK] 服务端已监听 8787
+goto :open
+
+:already
+echo [OK] 检测到 8787 已有服务端在运行，直接打开客户端（不重复启动）
+
+:open
+echo 正在打开联机客户端 ...
+start "" "http://127.0.0.1:8787/client.html"
+echo.
+echo 浏览器地址: http://127.0.0.1:8787/client.html
+echo 邀请码默认: QINGMAO-2026
+echo 新账号需先双击 审核放行.bat 放行，再刷新页面重新登录
+echo 页面仍是旧版请按 Ctrl+F5 强制刷新
+echo 关闭服务端: 关掉那个"蛊仙传服务端"窗口即可
+echo.
+echo 本窗口可以关掉；服务端在另一个窗口里继续运行。
+timeout /t 10 >nul
+exit /b 0
+
+:notready
+echo.
+echo [X] 等了 20 秒服务端仍未监听 8787，没有打开浏览器。
+echo     请看刚弹出的"蛊仙传服务端"窗口里的报错：
+echo       EADDRINUSE  -  端口被占，关掉旧服务端窗口再试
+echo       ENOENT / Cannot find module  -  整包覆盖 青茅山_v3m.zip
+echo     也可直接双击 启动服务端.bat，在当前窗口看完整日志。
+echo.
+pause
+exit /b 1
+
+:nonode
+echo [X] 没检测到 Node.js。请安装 22.5 或更高: https://nodejs.org/
+pause
+exit /b 1
+
+:oldnode
+echo [X] 当前 Node %NV% 不支持内置 node:sqlite，请升级到 22.5 或更高。
+pause
+exit /b 1
+
+:nofile
+echo [X] 找不到 server\index.js 或 engine.js，本脚本须放在 青茅山 根目录。
+echo     请整包解压 青茅山_v3m.zip 覆盖后再试。
+pause
+exit /b 1

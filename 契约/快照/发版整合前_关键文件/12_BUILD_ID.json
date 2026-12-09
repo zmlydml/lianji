@@ -1,0 +1,41 @@
+{
+  "build_id": "v0.1.0",
+  "app": "蛊仙传",
+  "server_pkg": "青茅山_v0.1.0.zip",
+  "android_pkg": "安卓_v0.1.0.zip",
+  "default_ws": "ws://lindeyuming.dns.army:8787",
+  "required_intents": [
+    "stall_list",
+    "stall_add",
+    "stall_buy",
+    "stall_cancel",
+    "gu_refine",
+    "refine_start",
+    "battle_start",
+    "battle_action",
+    "world_chat",
+    "friend_add",
+    "friend_accept",
+    "friend_reject",
+    "chat",
+    "killmove_set",
+    "killmove_deduce_start",
+    "killmove_name",
+    "killmove_delete",
+    "gu_craft",
+    "accept_task",
+    "submit_task",
+    "hello",
+    "gift_open",
+    "hotfix_query"
+  ],
+  "说明": "3m：无需审核的账号/密码/昵称注册、取消自动登录、统一浮层层级契约、图鉴全屏、地块详情两排、私聊/系统日志分离、炼化置顶、三寨内城布局重排。含 3l IPv6 双栈与全部历史改动。",
+  "base": "v0.1",
+  "patch": 0,
+  "version_rule": "主版本 v0.1 固定；每次热更新 patch+1（v0.1.1 → v0.1.2 …）；前两位由发布者显式提升",
+  "hotfix": {
+    "endpoint": "/hotfix/manifest.json",
+    "min_native": 16,
+    "sign_alg": "SHA256withRSA"
+  }
+}

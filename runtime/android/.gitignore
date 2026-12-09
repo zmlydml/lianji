@@ -1,0 +1,15 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+*.keystore
+!gradle/wrapper/gradle-wrapper.jar
+
+# ===== Tap 凭证：任何本地私有配置都不得入库（含私人仓库）=====
+# 真值只允许存在于被忽略的 local.properties 或环境变量 / CI Secrets。
+local.properties.*
+!local.properties.example
+tapsdk*.properties
+*.tapcred

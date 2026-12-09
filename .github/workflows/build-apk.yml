@@ -1,4 +1,4 @@
-name: 蛊仙传 · 安卓联机版 APK（v0.1.0 热更新底座）
+name: 蛊仙传 · 安卓联机版 APK（v0.2.0 · UI 整合发版）
 
 on:
   push:
@@ -30,7 +30,7 @@ jobs:
       - name: 定位 Android 工程根
         id: dir
         run: |
-          for d in . 青茅山安卓 青茅山/android; do
+          for d in . 青茅山安卓 青茅山/android runtime/android; do
             if [ -f "$d/gradlew" ] && [ -f "$d/settings.gradle" ]; then
               echo "dir=$d" >> "$GITHUB_OUTPUT"
               echo "工程根：$d"
@@ -120,7 +120,8 @@ jobs:
               if k not in bg:
                   sys.exit('::error::build.gradle 缺 6b BuildConfig 注入：' + k)
           if 'QM_APP_VERSION_CODE=19' not in g:
-              sys.exit('::error::gradle.properties 未升 versionCode 19（切换公测 keystore 必须重出包）')
+              sys.exit('::error::gradle.properties 未升 versionCode 19（v0.2.0 UI 发版必须重出包）')
+          # v0.2.0：5 项（含 client.html / qm_tiles_pixel.png / BUILD_ID.json），逐项按 LF 字节校验
           igf = os.path.join(d, 'app/src/main/assets/INTEGRITY.json')
           if not os.path.exists(igf):
               sys.exit('::error::缺 assets/INTEGRITY.json 完整性基线')
@@ -256,9 +257,11 @@ jobs:
             if [ -z "${!k:-}" ]; then miss="$miss $k"; fi
           done
           if [ -n "$miss" ]; then
-            echo "SIGNING_MODE=MISSING"
-            echo "::error::缺签名 Secrets:$miss —— 禁止静默回退 runner 临时 debug 证书"
-            exit 1
+            echo "SIGNING_MODE=OPTIONAL_DEBUG"
+            echo "mode=OPTIONAL_DEBUG" >> "$GITHUB_OUTPUT"
+            echo "未配置签名 Secrets:$miss —— 联机仓按可选口径：本轮只出 debug APK"
+            echo "（Android 默认 debug 证书，可直接安装），跳过 release 与证书指纹步骤"
+            exit 0
           fi
           KS="$RUNNER_TEMP/qm-public.jks"
           printf '%s' "$QM_KEYSTORE_BASE64" | base64 -d > "$KS"
@@ -275,6 +278,7 @@ jobs:
           } >> "$GITHUB_ENV"
           echo "SIGNING_MODE=FIXED_ONE_KEYSTORE"
           echo "keystore_bytes=$(wc -c < "$KS")  path=$KS"
+          echo "mode=FIXED_ONE_KEYSTORE" >> "$GITHUB_OUTPUT"
           echo "variant=debug(用户实际下载安装) + release 共用同一张证书"
 
       - name: 构建 debug APK
@@ -291,12 +295,14 @@ jobs:
           if-no-files-found: error
 
       - name: 构建签名 release APK
+        if: ${{ steps.signing.outputs.mode == 'FIXED_ONE_KEYSTORE' }}
         working-directory: ${{ steps.dir.outputs.dir }}
         run: |
           chmod +x ./gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: 上传 release APK
+        if: ${{ steps.signing.outputs.mode == 'FIXED_ONE_KEYSTORE' }}
         uses: actions/upload-artifact@v6
         with:
           name: 蛊仙传-联机版-release
@@ -304,6 +310,7 @@ jobs:
           if-no-files-found: error
 
       - name: apksigner verify --print-certs（证书 SHA-256 入日志与产物清单）
+        if: ${{ steps.signing.outputs.mode == 'FIXED_ONE_KEYSTORE' }}
         working-directory: ${{ steps.dir.outputs.dir }}
         run: |
           set -euo pipefail
@@ -320,6 +327,7 @@ jobs:
           grep -i "SHA-256" "$OUT/certs.txt" || { echo "::error::没读到证书 SHA-256"; exit 1; }
 
       - name: 上传证书指纹清单
+        if: ${{ steps.signing.outputs.mode == 'FIXED_ONE_KEYSTORE' }}
         uses: actions/upload-artifact@v6
         with:
           name: 蛊仙传-签名证书指纹

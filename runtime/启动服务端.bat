@@ -1,0 +1,95 @@
+@echo off
+chcp 936 >nul 2>nul
+cd /d "%~dp0"
+title 蛊仙传 - 权威服务端
+echo ============================================================
+echo   蛊仙传 / 青茅山  -  权威服务端   BUILD_ID: 3m
+echo   本窗口不要关闭，关掉服务就停了
+echo ============================================================
+echo.
+
+REM ---- 1) Node 是否存在，以及是否支持内置的 node:sqlite (需 22.5+) ----
+where node >nul 2>nul
+if errorlevel 1 goto :nonode
+set "NV="
+for /f "delims=" %%v in ('node -v 2^>nul') do set "NV=%%v"
+node -e "require('node:sqlite')" >nul 2>nul
+if errorlevel 1 goto :oldnode
+echo [OK] Node %NV%  -  内置 sqlite 可用
+
+REM ---- 2) 关键文件 / 目录 ----
+if not exist "server\index.js" goto :nofile
+if not exist "engine.js" goto :nofile
+if not exist "BUILD_ID.json" goto :nobid
+echo [OK] BUILD_ID.json 已就位（版本戳 3m）
+goto :bidok
+:nobid
+echo [!] 根目录缺 BUILD_ID.json —— 多半是上次只挑了几个文件覆盖
+echo     服务端已加兜底，不会因此崩溃；建议整包解压 青茅山_v3m.zip 补齐
+:bidok
+if not exist "server\data" mkdir "server\data" 2>nul
+echo [OK] 存档目录 server\data 已就绪（本脚本不改动任何存档）
+echo.
+
+REM ---- 3) 端口占用（旧服务端窗口没关是最常见的"启动没反应"）----
+set "BUSY="
+netstat -ano -p tcp 2>nul | findstr ":8787" | findstr "LISTENING" >nul 2>nul
+if not errorlevel 1 set "BUSY=1"
+if not defined BUSY goto :portok
+echo [!] 端口 8787 已被占用，多半是旧的服务端黑窗口还开着。
+echo     请先关掉那个窗口（或在里面按 Ctrl+C），再双击本文件。
+echo     如需换端口：先执行 set PORT=8788，再运行本脚本。
+echo.
+set "GO="
+set /p "GO=仍要尝试启动? 输入 Y 继续，直接回车退出: "
+if /i not "%GO%"=="Y" goto :end
+:portok
+echo.
+echo 客户端地址:  http://127.0.0.1:8787/client.html
+echo 审核放行:    双击同目录的 审核放行.bat
+echo 停止服务:    在本窗口按 Ctrl+C
+echo ------------------------------------------------------------
+echo 启动中，看到 [蛊仙传] BUILD_ID=3m 与"已启动"即成功。
+echo.
+
+node server\index.js
+set "EC=%errorlevel%"
+echo.
+echo [服务端已退出] 退出码 %EC%
+if not "%EC%"=="0" (
+  echo   EADDRINUSE  -  端口被占，关掉旧服务端窗口再试
+  echo   ENOENT / Cannot find module  -  整包覆盖 青茅山_v3m.zip 后再试
+  echo   未知意图 / 白名单自检失败  -  确认 server\index.js 已是 3m 版并重启
+)
+echo.
+pause
+exit /b %EC%
+
+:nonode
+echo [X] 没检测到 Node.js。
+echo     请安装 Node.js 22.5 或更高版本: https://nodejs.org/
+echo     （服务端用到内置 node:sqlite，低版本装了也跑不起来）
+echo.
+pause
+exit /b 1
+
+:oldnode
+echo [X] 当前 Node %NV% 不支持内置 node:sqlite。
+echo     请升级到 Node.js 22.5 或更高: https://nodejs.org/
+echo     升级完重新双击本文件。
+echo.
+pause
+exit /b 1
+
+:nofile
+echo [X] 找不到 server\index.js 或 engine.js。
+echo     本脚本必须放在 青茅山 根目录（与 server 文件夹同级）。
+echo     请整包解压 青茅山_v3m.zip 到该目录后再双击。
+echo.
+pause
+exit /b 1
+
+:end
+echo 已取消，服务端未启动。
+pause
+exit /b 0

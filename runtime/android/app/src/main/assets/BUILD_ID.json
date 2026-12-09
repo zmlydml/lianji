@@ -1,0 +1,46 @@
+{
+  "build_id": "v0.2.0",
+  "app": "蛊仙传",
+  "server_pkg": "青茅山_v0.2.0.zip",
+  "android_pkg": "安卓_v0.2.0.zip",
+  "default_ws": "ws://8.138.91.66:8787",
+  "required_intents": [
+    "stall_list",
+    "stall_add",
+    "stall_buy",
+    "stall_cancel",
+    "gu_refine",
+    "refine_start",
+    "battle_start",
+    "battle_action",
+    "world_chat",
+    "friend_add",
+    "friend_accept",
+    "friend_reject",
+    "chat",
+    "killmove_set",
+    "killmove_deduce_start",
+    "killmove_name",
+    "killmove_delete",
+    "gu_craft",
+    "accept_task",
+    "submit_task",
+    "hello"
+  ],
+  "说明": "v0.2.0 发版：APK 内置全部 UI 更新（详见 部署说明.md）。【3m 云地址定版：安卓默认地址 8.138.91.66，服务端零改动】【v0.2.0：主版本显式提升；UI 全部封在 APK assets，不走热更】",
+  "default_page": "http://8.138.91.66:8787/client.html",
+  "base": "v0.2",
+  "patch": 0,
+  "hotfix": {
+    "endpoint": "/hotfix/manifest.json",
+    "min_native": 16,
+    "sign_alg": "SHA256withRSA"
+  },
+  "hotfix_version": "v0.2.0",
+  "版本提升记录": {
+    "日期": "2026-12-09",
+    "从": "v0.1.5",
+    "到": "v0.2.0",
+    "versionCode": 19
+  }
+}

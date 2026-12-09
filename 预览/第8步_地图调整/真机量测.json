@@ -1,0 +1,381 @@
+{
+  "A_商家城新位": {
+    "默认原版": {
+      "格数": 251,
+      "css": 0,
+      "skin": null,
+      "石墙视口内": 0,
+      "抽样": {
+        "180,83": "石路",
+        "180,84": "石路",
+        "180,85": "石路",
+        "180,86": "巷道",
+        "180,87": "树荫地摊"
+      }
+    },
+    "1_暗黑厚涂": {
+      "css": 455380,
+      "skin": "dark",
+      "arts": {
+        "other": 251
+      },
+      "石墙视口内": 0,
+      "spSet": [],
+      "varSet": [],
+      "样本": []
+    },
+    "2_A档像素": {
+      "css": 12494,
+      "skin": "pixel_a",
+      "arts": {
+        "other": 251
+      },
+      "石墙视口内": 0,
+      "spSet": [],
+      "varSet": [],
+      "样本": []
+    },
+    "3_切回原版": {
+      "css": 0,
+      "skin": null,
+      "on": null,
+      "arts": {
+        "other": 251
+      }
+    }
+  },
+  "B_乔家石墙": {
+    "默认原版": {
+      "格数": 251,
+      "css": 0,
+      "skin": null,
+      "石墙视口内": 0,
+      "抽样": {
+        "180,53": "草地",
+        "180,54": "草地",
+        "180,55": "草地",
+        "180,56": "草地",
+        "180,57": "石墙"
+      }
+    },
+    "1_暗黑厚涂": {
+      "css": 455380,
+      "skin": "dark",
+      "arts": {
+        "other": 220,
+        "stone_wall": 31
+      },
+      "石墙视口内": 31,
+      "spSet": [
+        ""
+      ],
+      "varSet": [
+        "0",
+        "1",
+        "2"
+      ],
+      "样本": [
+        {
+          "sp": "",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        },
+        {
+          "sp": "",
+          "v": "0",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        },
+        {
+          "sp": "",
+          "v": "2",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        },
+        {
+          "sp": "",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        }
+      ]
+    },
+    "2_A档像素": {
+      "css": 12494,
+      "skin": "pixel_a",
+      "arts": {
+        "other": 220,
+        "stone_wall": 31
+      },
+      "石墙视口内": 31,
+      "spSet": [
+        "72",
+        "73",
+        "74"
+      ],
+      "varSet": [
+        "0",
+        "1",
+        "2"
+      ],
+      "样本": [
+        {
+          "sp": "73",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        },
+        {
+          "sp": "72",
+          "v": "0",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        },
+        {
+          "sp": "74",
+          "v": "2",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        },
+        {
+          "sp": "73",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        }
+      ]
+    },
+    "3_切回原版": {
+      "css": 0,
+      "skin": null,
+      "on": null,
+      "arts": {
+        "other": 251
+      }
+    }
+  },
+  "C_羊家新位": {
+    "默认原版": {
+      "格数": 251,
+      "css": 0,
+      "skin": null,
+      "石墙视口内": 0,
+      "抽样": {
+        "203,53": "草地",
+        "203,54": "草地",
+        "203,55": "草地",
+        "203,56": "草地",
+        "203,57": "石墙"
+      }
+    },
+    "1_暗黑厚涂": {
+      "css": 455380,
+      "skin": "dark",
+      "arts": {
+        "other": 219,
+        "stone_wall": 32
+      },
+      "石墙视口内": 32,
+      "spSet": [
+        ""
+      ],
+      "varSet": [
+        "0",
+        "1",
+        "2"
+      ],
+      "样本": [
+        {
+          "sp": "",
+          "v": "0",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        },
+        {
+          "sp": "",
+          "v": "2",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        },
+        {
+          "sp": "",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        },
+        {
+          "sp": "",
+          "v": "0",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        }
+      ]
+    },
+    "2_A档像素": {
+      "css": 12494,
+      "skin": "pixel_a",
+      "arts": {
+        "other": 219,
+        "stone_wall": 32
+      },
+      "石墙视口内": 32,
+      "spSet": [
+        "72",
+        "73",
+        "74"
+      ],
+      "varSet": [
+        "0",
+        "1",
+        "2"
+      ],
+      "样本": [
+        {
+          "sp": "72",
+          "v": "0",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        },
+        {
+          "sp": "74",
+          "v": "2",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        },
+        {
+          "sp": "73",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        },
+        {
+          "sp": "72",
+          "v": "0",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        }
+      ]
+    },
+    "3_切回原版": {
+      "css": 0,
+      "skin": null,
+      "on": null,
+      "arts": {
+        "other": 251
+      }
+    }
+  },
+  "D_乔家西墙特写": {
+    "默认原版": {
+      "格数": 251,
+      "css": 0,
+      "skin": null,
+      "石墙视口内": 0,
+      "抽样": {
+        "180,46": "草地",
+        "180,47": "草地",
+        "180,48": "草地",
+        "180,49": "草地",
+        "180,50": "草地"
+      }
+    },
+    "1_暗黑厚涂": {
+      "css": 455380,
+      "skin": "dark",
+      "arts": {
+        "other": 222,
+        "stone_wall": 29
+      },
+      "石墙视口内": 29,
+      "spSet": [
+        ""
+      ],
+      "varSet": [
+        "0",
+        "1",
+        "2"
+      ],
+      "样本": [
+        {
+          "sp": "",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        },
+        {
+          "sp": "",
+          "v": "0",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        },
+        {
+          "sp": "",
+          "v": "2",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        },
+        {
+          "sp": "",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR"
+        }
+      ]
+    },
+    "2_A档像素": {
+      "css": 12494,
+      "skin": "pixel_a",
+      "arts": {
+        "other": 222,
+        "stone_wall": 29
+      },
+      "石墙视口内": 29,
+      "spSet": [
+        "72",
+        "73",
+        "74"
+      ],
+      "varSet": [
+        "0",
+        "1",
+        "2"
+      ],
+      "样本": [
+        {
+          "sp": "73",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        },
+        {
+          "sp": "72",
+          "v": "0",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        },
+        {
+          "sp": "74",
+          "v": "2",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        },
+        {
+          "sp": "73",
+          "v": "1",
+          "name": "石墙",
+          "bi": "url(\"http://127.0.0.1:8820/qm_tiles_pixel.png\")"
+        }
+      ]
+    },
+    "3_切回原版": {
+      "css": 0,
+      "skin": null,
+      "on": null,
+      "arts": {
+        "other": 251
+      }
+    }
+  },
+  "jsErrors": []
+}

@@ -1,0 +1,76 @@
+@echo off
+chcp 936 >nul 2>nul
+cd /d "%~dp0"
+title 蛊仙传 - 账号管理（3m 起无需审核）
+echo ============================================================
+echo   蛊仙传 / 青茅山  -  账号管理（3m 起无需审核）   BUILD_ID: 3l
+echo   依赖: 先双击 启动服务端.bat 并保持那个窗口开着
+echo ============================================================
+echo.
+where node >nul 2>nul
+if errorlevel 1 goto :nonode
+if not exist "server\admin.js" goto :nofile
+
+:check
+echo 正在连接本机服务端 127.0.0.1:8787 ...
+node server\admin.js list >nul 2>nul
+if errorlevel 1 goto :noserver
+
+:menu
+echo.
+echo ------------------ 当前账号状态 ------------------
+node server\admin.js list
+if errorlevel 1 goto :noserver
+echo ------------------------------------------------------------
+echo  输入 account_id      查看指定账号    例: guyue01
+echo  输入 all             一次查看全部待审核
+echo  输入 r               刷新列表
+echo  输入 0 或直接回车     退出（服务端继续运行）
+echo  浏览器直连: http://127.0.0.1:8787/admin/approve?id=账号ID
+echo ------------------------------------------------------------
+set "IN="
+set /p "IN=请选择: "
+if "%IN%"=="" goto :end
+if /i "%IN%"=="0" goto :end
+if /i "%IN%"=="r" goto :menu
+if /i "%IN%"=="all" goto :all
+node server\admin.js approve "%IN%"
+echo.
+goto :menu
+
+:all
+echo.
+echo 正在查看全部全部账号 ...
+node server\admin.js approveall
+echo.
+goto :menu
+
+:noserver
+echo.
+echo [X] 连不上服务端 127.0.0.1:8787，无法审核。
+echo     请先双击 启动服务端.bat，等窗口出现"已启动"再回来。
+echo     若那个窗口报错退出，请先按它的提示处理（端口占用/整包覆盖）。
+echo.
+set "RE="
+set /p "RE=服务端起来后输入任意字符重试，直接回车则退出: "
+if "%RE%"=="" goto :end
+goto :check
+
+:nonode
+echo [X] 没检测到 Node.js，请安装 22.5 或更高: https://nodejs.org/
+echo.
+pause
+exit /b 1
+
+:nofile
+echo [X] 找不到 server\admin.js，本脚本须放在 青茅山 根目录。
+echo     请整包解压 青茅山_v3l.zip 覆盖后再试。
+echo.
+pause
+exit /b 1
+
+:end
+echo 已退出审核脚本，服务端继续运行。
+echo 玩家查看后需刷新客户端并重新点"连接并登录"。
+pause
+exit /b 0

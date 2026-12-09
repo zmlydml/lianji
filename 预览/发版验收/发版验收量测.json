@@ -1,0 +1,173 @@
+{
+  "商家城中心": {
+    "默认原版": {
+      "n": 251,
+      "build": "v0.2.0",
+      "hotfix": "v0.2.0",
+      "verText": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+      "arts": {
+        "other": 251
+      },
+      "cityCount": 0,
+      "stoneCount": 0,
+      "csCount": 0,
+      "spCount": 0,
+      "spSample": [],
+      "css": 0,
+      "skin": null,
+      "on": null
+    },
+    "1_暗黑厚涂": {
+      "n": 251,
+      "build": "v0.2.0",
+      "hotfix": "v0.2.0",
+      "verText": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+      "arts": {
+        "city": 251
+      },
+      "cityCount": 251,
+      "stoneCount": 0,
+      "csCount": 53,
+      "spCount": 0,
+      "spSample": [],
+      "css": 754357,
+      "skin": "dark",
+      "on": "1"
+    },
+    "2_A档像素": {
+      "n": 251,
+      "build": "v0.2.0",
+      "hotfix": "v0.2.0",
+      "verText": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+      "arts": {
+        "city": 251
+      },
+      "cityCount": 251,
+      "stoneCount": 0,
+      "csCount": 53,
+      "spCount": 53,
+      "spSample": [
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "84",
+        "85"
+      ],
+      "css": 12896,
+      "skin": "pixel_a",
+      "on": "1"
+    },
+    "3_切回原版": {
+      "n": 251,
+      "build": "v0.2.0",
+      "hotfix": "v0.2.0",
+      "verText": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+      "arts": {
+        "other": 251
+      },
+      "cityCount": 0,
+      "stoneCount": 0,
+      "csCount": 0,
+      "spCount": 0,
+      "spSample": [],
+      "css": 0,
+      "skin": null,
+      "on": null
+    }
+  },
+  "乔家石墙": {
+    "默认原版": {
+      "n": 251,
+      "build": "v0.2.0",
+      "hotfix": "v0.2.0",
+      "verText": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+      "arts": {
+        "other": 251
+      },
+      "cityCount": 0,
+      "stoneCount": 0,
+      "csCount": 0,
+      "spCount": 0,
+      "spSample": [],
+      "css": 0,
+      "skin": null,
+      "on": null
+    },
+    "1_暗黑厚涂": {
+      "n": 251,
+      "build": "v0.2.0",
+      "hotfix": "v0.2.0",
+      "verText": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+      "arts": {
+        "other": 220,
+        "stone_wall": 31
+      },
+      "cityCount": 0,
+      "stoneCount": 31,
+      "csCount": 0,
+      "spCount": 0,
+      "spSample": [],
+      "css": 754357,
+      "skin": "dark",
+      "on": "1"
+    },
+    "2_A档像素": {
+      "n": 251,
+      "build": "v0.2.0",
+      "hotfix": "v0.2.0",
+      "verText": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+      "arts": {
+        "other": 220,
+        "stone_wall": 31
+      },
+      "cityCount": 0,
+      "stoneCount": 31,
+      "csCount": 0,
+      "spCount": 11,
+      "spSample": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "css": 12896,
+      "skin": "pixel_a",
+      "on": "1"
+    },
+    "3_切回原版": {
+      "n": 251,
+      "build": "v0.2.0",
+      "hotfix": "v0.2.0",
+      "verText": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+      "arts": {
+        "other": 251
+      },
+      "cityCount": 0,
+      "stoneCount": 0,
+      "csCount": 0,
+      "spCount": 0,
+      "spSample": [],
+      "css": 0,
+      "skin": null,
+      "on": null
+    }
+  },
+  "雪碧图请求": [
+    [
+      200,
+      "qm_tiles_pixel.png"
+    ],
+    [
+      200,
+      "qm_tiles_pixel.png"
+    ]
+  ],
+  "jsErrors": []
+}

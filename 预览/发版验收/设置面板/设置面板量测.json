@@ -1,0 +1,168 @@
+{
+  "默认主界面": {
+    "btn": true,
+    "btnText": "",
+    "btnSvg": 1,
+    "btnStar": false,
+    "maskOn": false,
+    "ver": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+    "verParent": "qmSetVerBox",
+    "hotParent": "qmSetVerBox",
+    "skins": [
+      {
+        "id": "off",
+        "on": false
+      },
+      {
+        "id": "dark",
+        "on": false
+      },
+      {
+        "id": "pixel_a",
+        "on": false
+      }
+    ],
+    "skinAttr": null,
+    "cssBytes": 0,
+    "spCount": 0,
+    "panelBottom": 622,
+    "viewportH": 630,
+    "stallSameRow": true,
+    "stallRowClass": "qmSetBtnRow",
+    "build": "v0.2.0"
+  },
+  "设置面板_原版": {
+    "btn": true,
+    "btnText": "",
+    "btnSvg": 1,
+    "btnStar": false,
+    "maskOn": true,
+    "ver": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+    "verParent": "qmSetVerBox",
+    "hotParent": "qmSetVerBox",
+    "skins": [
+      {
+        "id": "off",
+        "on": true
+      },
+      {
+        "id": "dark",
+        "on": false
+      },
+      {
+        "id": "pixel_a",
+        "on": false
+      }
+    ],
+    "skinAttr": null,
+    "cssBytes": 0,
+    "spCount": 0,
+    "panelBottom": 622,
+    "viewportH": 630,
+    "stallSameRow": true,
+    "stallRowClass": "qmSetBtnRow",
+    "build": "v0.2.0"
+  },
+  "设置面板_A档像素": {
+    "btn": true,
+    "btnText": "",
+    "btnSvg": 1,
+    "btnStar": false,
+    "maskOn": true,
+    "ver": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+    "verParent": "qmSetVerBox",
+    "hotParent": "qmSetVerBox",
+    "skins": [
+      {
+        "id": "off",
+        "on": false
+      },
+      {
+        "id": "dark",
+        "on": false
+      },
+      {
+        "id": "pixel_a",
+        "on": true
+      }
+    ],
+    "skinAttr": "pixel_a",
+    "cssBytes": 12896,
+    "spCount": 42,
+    "panelBottom": 622,
+    "viewportH": 630,
+    "stallSameRow": true,
+    "stallRowClass": "qmSetBtnRow",
+    "build": "v0.2.0"
+  },
+  "设置面板_暗黑厚涂": {
+    "btn": true,
+    "btnText": "",
+    "btnSvg": 1,
+    "btnStar": false,
+    "maskOn": true,
+    "ver": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+    "verParent": "qmSetVerBox",
+    "hotParent": "qmSetVerBox",
+    "skins": [
+      {
+        "id": "off",
+        "on": false
+      },
+      {
+        "id": "dark",
+        "on": true
+      },
+      {
+        "id": "pixel_a",
+        "on": false
+      }
+    ],
+    "skinAttr": "dark",
+    "cssBytes": 754357,
+    "spCount": 0,
+    "panelBottom": 622,
+    "viewportH": 630,
+    "stallSameRow": true,
+    "stallRowClass": "qmSetBtnRow",
+    "build": "v0.2.0"
+  },
+  "设置面板_切回原版": {
+    "btn": true,
+    "btnText": "",
+    "btnSvg": 1,
+    "btnStar": false,
+    "maskOn": true,
+    "ver": "蛊仙传 v0.2.0 · 浏览器（无热更通道）",
+    "verParent": "qmSetVerBox",
+    "hotParent": "qmSetVerBox",
+    "skins": [
+      {
+        "id": "off",
+        "on": true
+      },
+      {
+        "id": "dark",
+        "on": false
+      },
+      {
+        "id": "pixel_a",
+        "on": false
+      }
+    ],
+    "skinAttr": null,
+    "cssBytes": 0,
+    "spCount": 0,
+    "panelBottom": 622,
+    "viewportH": 630,
+    "stallSameRow": true,
+    "stallRowClass": "qmSetBtnRow",
+    "build": "v0.2.0"
+  },
+  "好友面板": {
+    "head": "好 友 · 0 位",
+    "ph": "说点什么…",
+    "maskStillOpen": false
+  },
+  "jsErrors": []
+}

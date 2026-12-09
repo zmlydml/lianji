@@ -1,0 +1,103 @@
+/* ============================================================================
+   月光粒子层 · 第 4 批（2026-12-08）
+   ============================================================================
+   用户口径：
+     「月兰花海做成黑色底调，浅蓝色，有兰花剪影线条，像月光下的蓝色花海，
+       做一点粒子效果，淡蓝色的小粒子渐隐渐显，每个图格 1~2 个粒子，
+       粒子可能会飘出图格，粒子从出现到消失不能超过五秒，
+       最多飘行 64 个像素点，出现位置不固定」
+
+   单一事实源：dark.css 与 pixel_a.css 都内嵌本文件全文，
+   避免两套粒子样式各写一份后续窜味。check_contract 校验两版内容一致。
+
+   实现要点：
+   · 粒子是 DOM <i class="qm-mote">，由注册表按格坐标哈希确定性注入
+     （1~2 个/格、位置不固定、同一格永不闪），不是烘焙进位图。
+   · tile 显式 overflow:visible + z-index:2 → 粒子可**飘出本格**越过格边界；
+     #mapGrid 自身的 overflow:clip 仍会裁掉超出整块地图的部分，这与
+     「真机边缘继续显示不完整图格、不留白」的既有约束一致。
+   · 生命周期 = animation-duration（2.8~4.2s，≤5s）；
+     用**负 delay** 错开各格相位，不产生「等待出现」的空档。
+   · 位移由 --dx/--dy 给定，JS 保证 hypot(dx,dy) ≤ 56 < 64px。
+   · 默认原版 off() 时注册表移除全部 .qm-mote，零残留。
+   ========================================================================== */
+
+/* 月光类：月兰花海（第 4 批）+ 月下竹林（第 5 批）共用同一套粒子容器规则。
+   用户说「月下竹林跟月兰花海差不多」→ 沿用黑蓝底 + 可飘出格子的粒子层。 */
+html[data-qm-tile-art][data-qm-tile-art-style="dark"] #mapGrid .tile[data-qm-art="orchid"],
+html[data-qm-tile-art][data-qm-tile-art-style="pixel_a"] #mapGrid .tile[data-qm-art="orchid"],
+html[data-qm-tile-art][data-qm-tile-art-style="dark"][data-qm-square] #mapGrid .tile[data-qm-art="orchid"],
+html[data-qm-tile-art][data-qm-tile-art-style="pixel_a"][data-qm-square] #mapGrid .tile[data-qm-art="orchid"],
+html[data-qm-tile-art][data-qm-tile-art-style] .qm-art-board .tile[data-qm-art="orchid"],
+html[data-qm-tile-art][data-qm-tile-art-style="dark"] #mapGrid .tile[data-qm-art="bamboo_moon"],
+html[data-qm-tile-art][data-qm-tile-art-style="pixel_a"] #mapGrid .tile[data-qm-art="bamboo_moon"],
+html[data-qm-tile-art][data-qm-tile-art-style="dark"][data-qm-square] #mapGrid .tile[data-qm-art="bamboo_moon"],
+html[data-qm-tile-art][data-qm-tile-art-style="pixel_a"][data-qm-square] #mapGrid .tile[data-qm-art="bamboo_moon"],
+html[data-qm-tile-art][data-qm-tile-art-style] .qm-art-board .tile[data-qm-art="bamboo_moon"]{
+  position:relative!important;
+  overflow:visible!important;
+  isolation:auto!important;
+  z-index:2;
+  /* 基线 .tile.place 青框 / .tile.deep 红框 + 深红底色会透出来，
+     与月光花海/月下竹林完全冲突；显式压成黑蓝。第 4 批实机截图踩到后补。 */
+  border-color:#1b2e40!important;
+  background-color:#03050a!important;
+}
+/* 草甸 / 白骨原 / 黄棕路同为 place/deep 类，一并压掉基线彩框 */
+html[data-qm-tile-art][data-qm-tile-art-style] #mapGrid .tile[data-qm-art="meadow"],
+html[data-qm-tile-art][data-qm-tile-art-style] .qm-art-board .tile[data-qm-art="meadow"]{
+  border-color:#3a3a1c!important;background-color:#100e07!important;
+}
+html[data-qm-tile-art][data-qm-tile-art-style] #mapGrid .tile[data-qm-art="bone"],
+html[data-qm-tile-art][data-qm-tile-art-style] .qm-art-board .tile[data-qm-art="bone"]{
+  border-color:#4a5155!important;background-color:#101215!important;
+}
+html[data-qm-tile-art][data-qm-tile-art-style] #mapGrid .tile[data-qm-art="road"],
+html[data-qm-tile-art][data-qm-tile-art-style] .qm-art-board .tile[data-qm-art="road"]{
+  border-color:#5a421f!important;background-color:#2a1f10!important;
+}
+
+/* 基线 .tile.place 青框 / .tile.deep 红框 + 深青底色，会让**未分类**的
+   地点格（如「青茅山」）在暗黑厚涂版里铺成一片青色网格。第 5 批
+   r100c73 视口暴露后补。特异性刻意压到 (0,4,0)：高于基线 (0,2,0)、
+   低于所有带 #mapGrid 的 art 规则 (1,3,0~1,4,0)，因此各分类自己的
+   !important 边框/底色一律不受影响。 */
+html[data-qm-tile-art][data-qm-tile-art-style] .tile.place,
+html[data-qm-tile-art][data-qm-tile-art-style] .tile.deep,
+html[data-qm-tile-art][data-qm-tile-art-style] .tile.danger,
+html[data-qm-tile-art][data-qm-tile-art-style] .tile.func,
+html[data-qm-tile-art][data-qm-tile-art-style] .tile.rock,
+html[data-qm-tile-art][data-qm-tile-art-style] .tile.wall,
+html[data-qm-tile-art][data-qm-tile-art-style] .tile.grass{
+  border-color:#2a3033!important;
+  background-color:#0d1416!important;
+}
+/* ⚠ 刺棘林是基线 .tile.danger（深红底 #4a2320），SVG 边缘 1px 会露出
+   红底形成红网格；第 5 批 r145c110 视口暴露后把 danger 一并纳入。
+   river / bridge / wade 是蓝色系，有自己规则，刻意不碰。 */
+
+/* 「·深处」沿用同模板，压暗一档，不额外占雪碧图索引。
+   （推断口径，用户未明确指定深处差异；不认可可一行撤掉） */
+html[data-qm-tile-art][data-qm-tile-art-style] #mapGrid .tile[data-qm-deep="1"],
+html[data-qm-tile-art][data-qm-tile-art-style] .qm-art-board .tile[data-qm-deep="1"]{
+  filter:brightness(.76) saturate(.9);
+}
+
+.qm-mote{
+  position:absolute;
+  left:var(--mx); top:var(--my);
+  width:2px; height:2px; padding:0; margin:0;
+  display:block;
+  background:#a8d8f0;
+  box-shadow:0 0 4px 1px rgba(140,205,240,.55);
+  pointer-events:none;
+  z-index:3;
+  opacity:0;
+  animation:qmMote var(--dur) linear var(--delay) infinite;
+}
+@keyframes qmMote{
+  0%   {opacity:0;   transform:translate(0,0) scale(.6)}
+  18%  {opacity:.95}
+  60%  {opacity:.70}
+  100% {opacity:0;   transform:translate(var(--dx),var(--dy)) scale(1)}
+}

@@ -1,0 +1,229 @@
+// ===== QM_TILE_ART_A_JS_BEGIN =====
+(function(){
+  'use strict';
+  var IDX = {"草地|light|0": 0, "草地|light|1": 1, "草地|light|2": 2, "草地|normal|0": 3, "草地|normal|1": 4, "草地|normal|2": 5, "草地|dark|0": 6, "草地|dark|1": 7, "草地|dark|2": 8, "竹林|-|0": 9, "竹林|-|1": 10, "竹林|-|2": 11, "竹林深处|-|0": 12, "竹林深处|-|1": 13, "竹林深处|-|2": 14, "寨墙|-|0": 15, "寨墙|-|1": 16, "寨墙|-|2": 17, "EDGE|grass_road|0": 18, "EDGE|road_grass|0": 19, "EDGE|grass_wood|0": 20, "EDGE|bamboo_grass|0": 21, "山|-|0": 22, "山|-|1": 23, "山|-|2": 24, "水|frame|0": 25, "水|frame|1": 26, "水|frame|2": 27, "水|frame|3": 28, "路|-|0": 29, "路|-|1": 30, "路|-|2": 31, "白骨原|-|0": 32, "白骨原|-|1": 33, "白骨原|-|2": 34, "棕绿草甸|-|0": 35, "棕绿草甸|-|1": 36, "棕绿草甸|-|2": 37, "月兰花海|-|0": 38, "月兰花海|-|1": 39, "月兰花海|-|2": 40, "黑棘林|-|0": 41, "黑棘林|-|1": 42, "黑棘林|-|2": 43, "野松林|-|0": 44, "野松林|-|1": 45, "野松林|-|2": 46, "月下竹林|-|0": 47, "月下竹林|-|1": 48, "月下竹林|-|2": 49, "刺棘林|-|0": 50, "刺棘林|-|1": 51, "刺棘林|-|2": 52, "橙色阁楼|-|0": 53, "橙色阁楼|-|1": 54, "橙色阁楼|-|2": 55, "寨门|-|0": 56, "寨门|-|1": 57, "寨门|-|2": 58, "演武广场|-|0": 59, "演武广场|-|1": 60, "演武广场|-|2": 61, "悬赏榜|-|0": 62, "悬赏榜|-|1": 63, "悬赏榜|-|2": 64, "后山瀑布|-|0": 65, "后山瀑布|-|1": 66, "后山瀑布|-|2": 67, "后山瀑布|-|3": 68, "花酒传承|-|0": 69, "花酒传承|-|1": 70, "花酒传承|-|2": 71};
+  var MOUNTAIN = new Set(["山岩", "凤凰山", "剑断山谷", "玄冥山", "西部群山", "黄果山", "百炼山", "百兽山", "花果山", "蜈蚣峡谷", "弑魂大凹地", "顽石滩", "悲风山脉", "栖凰顶", "云竹山脉", "紫竹山", "火炭山", "悬磁山·雷磁山", "腐臭烂泥山", "人烟山脉", "白骨山", "雷流山", "东南群山", "黄果山·深处", "玄冥山·深处", "悲风山脉·深处", "剑断山谷·深处", "百炼山·深处", "栖凰顶·深处", "人烟山脉·深处", "云竹山脉·深处", "凤凰山·深处", "西部群山·深处", "百兽山·深处", "白骨山·深处", "雷流山·深处", "花果山·深处", "紫竹山·深处", "火炭山·深处", "东南群山·深处", "悬磁山·雷磁山·深处", "腐臭烂泥山·深处", "蜈蚣峡谷·深处", "弑魂大凹地·深处", "顽石滩·深处", "赤炎坡", "毒虫崖", "龟背山", "狮子岭", "轰雷山·禁地", "猴群石林", "铁鳞坡", "狗熊岭", "黄金山", "赤炎坡·深处", "毒虫崖·深处", "龟背山·深处", "狮子岭·深处", "轰雷山·禁地·深处", "猴群石林·深处", "铁鳞坡·深处", "狗熊岭·深处", "黄金山·深处"]);
+  var WATER = new Set(["赤龙江", "黄龙江", "碧龙江", "黄龙江入海口", "江心大漩涡·尸皇芋顶天", "江心大漩涡·尸皇芋顶天·深处", "黄龙江入海口·深处", "大瀑布", "山溪瀑布", "地下溶洞·灵泉", "深潭·苦贝", "寒潭", "溪流分支", "渡口", "大瀑布·深处", "山溪瀑布·深处", "地下溶洞·灵泉·深处", "深潭·苦贝·深处", "寒潭深处", "溪流分支·深处", "浅滩"]);
+  /* 第 3 批「细分」：路 / 白骨原各自独立贴图，不再混进草地底或过渡格。 */
+  var ROAD_NAME = new Set(['路']);
+  var BONE_NAME = new Set(['白骨原','白骨原·深处']);
+  /* 第 4 批：平原剩余 8 名。草甸 4 名 / 花海 4 名各共用一套模板。 */
+  var MEADOW_NAME = new Set(['豺狼领地','山鹿草甸','豺狼领地·深处','山鹿草甸·深处']);
+  var ORCHID_NAME = new Set(['月兰花海','月兰花田','月兰花海·深处','月兰花田·深处']);
+  /* 第 5 批：树林剩余 8 名，4 组各 2 名（普通 + 深处）。 */
+  var BLACKTHORN_NAME = new Set(['黑棘林','黑棘林·深处']);
+  var WILDPINE_NAME   = new Set(['野松林','野松林·深处']);
+  var MOONBAMBOO_NAME = new Set(['月下竹林','月下竹林·深处']);
+  var THORN_NAME      = new Set(['刺棘林','刺棘林·深处']);
+  var DEEP_NAME = new Set(['豺狼领地·深处','山鹿草甸·深处','月兰花海·深处','月兰花田·深处',
+                           '白骨原·深处','黑棘林·深处','野松林·深处','月下竹林·深处','刺棘林·深处']);
+  /* 第 6 批：小寨 20 名。青茅山归山组（复用 22..24 深棕连绵山形），
+     寨墙沿用既有 wood_tile 15..17，其余 18 名分 6 组。 */
+  var QINGMAO_NAME = new Set(['青茅山']);
+  var BUILDING_NAME = new Set(['蛊室','酒肆','学堂','客栈','商铺','家主阁',
+      '花酒行商','熊家聚材坊','熊家酒场','醉肆','东坡养鱼鳞盘','东坡蜂箱','白家聚材坊']);
+  var GATE_NAME = new Set(['寨门']);
+  var ARENA_NAME = new Set(['演武广场']);
+  var BOARD_NAME = new Set(['悬赏榜']);
+  var FALL_NAME = new Set(['后山瀑布']);
+  var CAVE_NAME = new Set(['花酒传承']);
+  var ROOT=document.documentElement, grid=null, obs=null, tm=null, on=false;
+  /* ============================================================================
+   月光粒子注入 · 第 4 批（2026-12-08）· 单一事实源
+   ============================================================================
+   qm_skins.js（统一注册表）与 qm_tile_art_pixel_a.js（A 档独立运行时）
+   都把本段文本拼进自己的 IIFE 作用域，保证两份运行时粒子行为一致。
+
+   逐条对应需求：
+     淡蓝色小粒子         → .qm-mote 2×2px / #a8d8f0 / 冷蓝辉光（见 qm_motes.css）
+     渐隐渐显             → @keyframes qmMote opacity 0 → .95 → .7 → 0
+     每图格 1~2 个        → n = 1 + (hash % 2)
+     可能飘出图格         → tile overflow:visible + z-index:2（CSS），
+                            粒子 transform 位移不受格子边界裁剪
+     出现到消失 ≤5 秒     → --dur = 2.80~4.20s；用**负 delay** 错开相位，
+                            不产生「等待出现」的空档，单次循环即完整生命周期
+     最多飘行 64px        → rad = 24~56，hypot(dx,dy) ≈ rad ≤ 57 < 64
+     出现位置不固定       → 由 (r,c,k) 确定性哈希决定 left/top/dx/dy/dur/delay
+
+   ⚠ 用格坐标哈希而不是 Math.random：sweep 每 900ms 跑一次、renderMap 还会
+     整批重建 DOM，真随机会导致粒子每次刷新都跳位（闪）。哈希让「不同格
+     位置不同」但「同一格永远稳定」，既不闪也满足『位置不固定』的观感。
+   ========================================================================== */
+function _mHash(r,c,i,salt){
+  var x=(r*73856093 ^ c*19349663 ^ i*83492791 ^ salt*2654435761)>>>0;
+  x ^= x>>>13; x=(x*1274126177)>>>0; x ^= x>>>16;
+  return x>>>0;
+}
+function installMotes(el,p){
+  if(el.querySelector('.qm-mote'))return 0;      /* 已注入：sweep 不重复叠加 */
+  var h=_mHash(p.r,p.c,0,11);
+  var n=1+(h%2);                                 /* 1~2 个 */
+  for(var k=0;k<n;k++){
+    var q=_mHash(p.r,p.c,k+1,29);
+    var mx=8+(q%48), my=8+((q>>>7)%48);         /* 8..55，位置不固定 */
+    var rad=24+((q>>>13)%33);                    /* 24..56 */
+    var ang=-1.5707963 + ((((q>>>19)%100)/100)-.5)*1.1;  /* 偏上 ±0.55rad */
+    var dx=Math.round(rad*Math.cos(ang));
+    var dy=Math.round(rad*Math.sin(ang));
+    var dur=(2.8+((q>>>23)%15)/10);              /* 2.80..4.20s */
+    var delay=-(((q>>>27)%100)/100)*dur;         /* 负相位，无等待空档 */
+    var m=document.createElement('i');
+    m.className='qm-mote';
+    m.style.setProperty('--mx',mx+'px');
+    m.style.setProperty('--my',my+'px');
+    m.style.setProperty('--dx',dx+'px');
+    m.style.setProperty('--dy',dy+'px');
+    m.style.setProperty('--dur',dur.toFixed(2)+'s');
+    m.style.setProperty('--delay',delay.toFixed(2)+'s');
+    el.appendChild(m);
+  }
+  return n;
+}
+function clearMotes(el){
+  if(!el||!el.querySelectorAll)return;
+  var a=el.querySelectorAll('.qm-mote');
+  for(var i=0;i<a.length;i++)a[i].remove();
+}
+
+  /* 第 6 批把 EDGE_ROAD 里 11 个功能格全部分出独立贴图，石板过渡格
+     不再有人用；正则置空保留变量，避免改动兜底分支结构。 */
+  var EDGE_ROAD = /^$/;
+
+  function parse(el){
+    var t=el.getAttribute('title')||'';
+    var m=t.match(/^r(\d+)c(\d+)\s+(.+?)(?:\s*｜.*)?$/);
+    return m?{r:+m[1],c:+m[2],name:m[3]}:null;
+  }
+  function grassMode(p){
+    var h=(p.r*7+p.c*13)%10;
+    return h<3?'light':(h<7?'normal':'dark');
+  }
+  function spOf(p){
+    var name=p.name, v, mode;
+    if(name==='草地'){
+      mode=grassMode(p); v=(p.r*31+p.c*17+name.length*11)%3;
+      return IDX['草地|'+mode+'|'+v];
+    }
+    if(name==='竹林'||name==='竹林深处'||name==='寨墙'){
+      v=(p.r*31+p.c*17+name.length*11)%3;
+      return IDX[name+'|-|'+v];
+    }
+    v=(p.r*31+p.c*17+name.length*11)%3;
+    if(MOUNTAIN.has(name)||QINGMAO_NAME.has(name)) return 22+v; /* 深棕山峦 22..24（青茅山归山） */
+    if(WATER.has(name)) return 25;             /* 水波首帧 25（动效由 CSS 逐帧） */
+    if(ROAD_NAME.has(name)) return 29+v;       /* 黄棕路 29..31 */
+    if(BONE_NAME.has(name)) return 32+v;       /* 灰白白骨原 32..34 */
+    if(MEADOW_NAME.has(name)) return 35+v;   /* 棕绿草甸 35..37 */
+    if(ORCHID_NAME.has(name)) return 38+v;   /* 月兰花海 38..40 */
+    if(BLACKTHORN_NAME.has(name)) return 41+v; /* 黑棘林 41..43 */
+    if(WILDPINE_NAME.has(name)) return 44+v;   /* 野松林 44..46 */
+    if(MOONBAMBOO_NAME.has(name)) return 47+v;/* 月下竹林 47..49 */
+    if(THORN_NAME.has(name)) return 50+v;      /* 刺棘林 50..52 */
+    if(BUILDING_NAME.has(name)) return 53+v;  /* 橙色阁楼 53..55 */
+    if(GATE_NAME.has(name)) return 56+v;         /* 寨门 56..58 */
+    if(ARENA_NAME.has(name)) return 59+v;       /* 擂台 59..61 */
+    if(BOARD_NAME.has(name)) return 62+v;       /* 悬赏榜 62..64 */
+    if(FALL_NAME.has(name)) return 65;            /* 瀑布首帧 65（4 帧动效由 CSS 逐帧） */
+    if(CAVE_NAME.has(name)) return 69+v;
+      if(name==='石墙') return 72+v;         /* 山洞 69..71 */
+    /* 模块四步骤1+2：功能格用 60×60 内嵌石板过渡格，其余全图草地底 */
+    if(EDGE_ROAD.test(name)) return IDX['EDGE|grass_road|0'];
+    return IDX['草地|normal|0'];
+  }
+  function deco(el){
+    if(!on||!el||el.nodeType!==1||!el.classList||!el.classList.contains('tile'))return;
+    var p=parse(el); if(!p)return;
+    var v=spOf(p);
+    if(v===undefined||v===null)v=IDX['草地|normal|0'];
+    el.style.setProperty('--qm-sp',String(v));
+    if(el.dataset.qmTile!==p.name)el.dataset.qmTile=p.name;
+    var n=p.name, art='other';
+    if(MOUNTAIN.has(n)||QINGMAO_NAME.has(n))art='mountain';
+    else if(WATER.has(n))art='water';
+    else if(ROAD_NAME.has(n))art='road';
+    else if(BONE_NAME.has(n))art='bone';
+    else if(MEADOW_NAME.has(n))art='meadow';
+    else if(ORCHID_NAME.has(n))art='orchid';
+    else if(BLACKTHORN_NAME.has(n))art='blackthorn';
+    else if(WILDPINE_NAME.has(n))art='wildpine';
+    else if(MOONBAMBOO_NAME.has(n))art='bamboo_moon';
+    else if(THORN_NAME.has(n))art='thorn';
+    else if(BUILDING_NAME.has(n))art='building';
+    else if(GATE_NAME.has(n))art='gate';
+    else if(ARENA_NAME.has(n))art='arena';
+    else if(BOARD_NAME.has(n))art='board';
+    else if(FALL_NAME.has(n))art='waterfall';
+    else if(CAVE_NAME.has(n))art='cave';
+    else if(n==='石墙')art='stone_wall';
+    if(el.dataset.qmArt!==art)el.dataset.qmArt=art;
+    var vv=String((p.r*31+p.c*17+p.name.length*11)%3);
+    if(el.dataset.qmVar!==vv)el.dataset.qmVar=vv;
+    if(DEEP_NAME.has(p.name))el.dataset.qmDeep='1';
+    else if(el.dataset.qmDeep)delete el.dataset.qmDeep;
+    if(p.name==='草地'){
+      if(el.dataset.qmGrass!==grassMode(p))el.dataset.qmGrass=grassMode(p);
+    }else if(el.dataset.qmGrass){delete el.dataset.qmGrass;}
+    /* 月光两类共用粒子层：月兰花海 + 月下竹林（「跟月兰花海差不多」）。
+       ⚠ 这是推断口径，用户只说了剪影换竹子、线条蓝色，未明说是否要粒子；
+       不认可就把 'bamboo_moon' 从这行去掉，CSS 规则可留着不生效。 */
+    if(art==='orchid'||art==='bamboo_moon')installMotes(el,p);
+    else clearMotes(el);
+  }
+  function sweep(){
+    if(!grid)grid=document.getElementById('mapGrid');
+    if(!grid)return 0;
+    var a=grid.querySelectorAll('.tile'),n=0;
+    for(var i=0;i<a.length;i++){deco(a[i]);n++;}
+    return n;
+  }
+  function start(){
+    if(obs)return true;
+    grid=document.getElementById('mapGrid'); if(!grid)return false;
+    obs=new MutationObserver(function(recs){
+      for(var i=0;i<recs.length;i++){
+        var ns=recs[i].addedNodes;
+        for(var j=0;j<ns.length;j++)deco(ns[j]);
+      }
+    });
+    obs.observe(grid,{childList:true}); sweep(); return true;
+  }
+  var API={
+    VERSION:'qm-tile-art/A-1.0',
+    STYLE:'dark-pixel-1to1',
+    SPRITE:'qm_tiles_pixel.png',
+    sheetW:4608,
+    count:72,
+    on:function(){
+      on=true; ROOT.setAttribute('data-qm-tile-art','1');
+      if(!start()){
+        var k=0,t=setInterval(function(){k++;if(start()||k>200)clearInterval(t);},100);
+      }
+      sweep();
+      if(!tm)tm=setInterval(sweep,900);
+      window.addEventListener('resize',sweep);
+      return true;
+    },
+    off:function(){
+      on=false; ROOT.removeAttribute('data-qm-tile-art');
+      if(grid){var a=grid.querySelectorAll('.tile');
+        for(var i=0;i<a.length;i++){a[i].style.removeProperty('--qm-sp');
+          delete a[i].dataset.qmTile;delete a[i].dataset.qmGrass;
+          delete a[i].dataset.qmArt;delete a[i].dataset.qmVar;
+          delete a[i].dataset.qmDeep;clearMotes(a[i]);}}
+      return true;
+    },
+    sweep:sweep, index:IDX,
+    audit:function(){
+      var g=document.getElementById('mapGrid');if(!g)return{gridFound:false};
+      var a=g.querySelectorAll('.tile'),used={},n=0,motes=0;
+      for(var i=0;i<a.length;i++){var v=a[i].style.getPropertyValue('--qm-sp');
+        if(v!==''){n++;used[v]=(used[v]||0)+1;}
+        motes+=a[i].querySelectorAll('.qm-mote').length;}
+      return {on:on,decorated:n,distinctSprites:Object.keys(used).length,
+              used:used,motes:motes};
+    }
+  };
+  window.QM_TILE_ART=API;
+  API.on();
+})();
+// ===== QM_TILE_ART_A_JS_END =====

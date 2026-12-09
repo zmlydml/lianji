@@ -1,3 +1,4 @@
+# 蛊仙传 v0.2.0 · 仓库根排除项（基于 1a83d336）
 .gradle/
 build/
 app/build/
@@ -6,10 +7,24 @@ local.properties
 *.iml
 *.keystore
 !gradle/wrapper/gradle-wrapper.jar
+*.pyc
+__pycache__/
 
-# ===== Tap 凭证：任何本地私有配置都不得入库（含私人仓库）=====
-# 真值只允许存在于被忽略的 local.properties 或环境变量 / CI Secrets。
+# ===== Tap 凭证：真值只允许存在于被忽略的 local.properties 或 CI Secrets =====
 local.properties.*
 !local.properties.example
 tapsdk*.properties
 *.tapcred
+
+# ===== v0.2.0 新增排除 =====
+runtime/tools/hotfix_keys/private.pem
+runtime/server/data/
+server/data/
+runtime/hotfix/*.zip
+存档/
+runtime/存档/
+# 两个离线整包（不入库）
+安卓_v0.2.0.zip
+青茅山_v0.2.0_干净版.zip
+# 本补丁本身，避免 git add -A 把它提交进去
+lianji_v020_from_1a83d336.patch

@@ -1,0 +1,80 @@
+/* ===== QM_THEME_FRAMEWORK_BEGIN ===== */
+/* 语义令牌契约。默认值逐项等于基线实际取值；未启用主题时这些定义不产生任何效果，
+   因为引用它们的规则全部位于 html[data-qm-theme] 作用域下。 */
+:root{
+  --qm-surface-0:#0e1114; --qm-surface-1:#181c1f; --qm-surface-2:#101316;
+  --qm-surface-3:#14181b; --qm-ink:#d6d2c6; --qm-ink-dim:#86837c;
+  --qm-ink-faint:#5b6673; --qm-line:#2a3034; --qm-line-soft:#23282c;
+  --qm-accent:#b99a5b; --qm-accent-hi:#e8c56a; --qm-accent-lo:#8a6f3a;
+  --qm-danger:#a85b4c; --qm-success:#7fa08c; --qm-info:#7f95b0;
+  --qm-radius:6px; --qm-font-ui:inherit; --qm-font-title:inherit;
+  --qm-shadow:0 2px 12px rgba(0,0,0,.45); --qm-glow:rgba(185,154,91,.35)
+}
+/* 桥接层：只在主题启用时重声明既有变量。
+   html[data-qm-theme] 特异性高于 :root，故 570 处 var() 随令牌整体换色；
+   每个值都带原字面量 fallback，皮肤缺项时自动退回基线色。 */
+html[data-qm-theme]{
+  --bg:var(--qm-surface-0,#0e1114);   --ink:var(--qm-ink,#d6d2c6);
+  --dim:var(--qm-ink-dim,#86837c);    --line:var(--qm-line,#2a3034);
+  --gold:var(--qm-accent,#b99a5b);    --red:var(--qm-danger,#a85b4c);
+  --green:var(--qm-success,#7fa08c);  --blue:var(--qm-info,#7f95b0);
+  --st-bg:var(--qm-surface-0,#090c10);       --st-panel:var(--qm-surface-1,#11161d);
+  --st-panel-2:var(--qm-surface-2,#161c25);  --st-line:var(--qm-line,#26303c);
+  --st-line-2:var(--qm-line-soft,#34404f);   --st-gold:var(--qm-accent,#c8a45c);
+  --st-gold-2:var(--qm-accent-hi,#e0c07a);   --st-gold-dim:var(--qm-accent-lo,#8a6f3a);
+  --st-text:var(--qm-ink,#ccd4dd);            --st-dim:var(--qm-ink-dim,#77828f);
+  --st-red:var(--qm-danger,#b45a4a);          --st-green:var(--qm-success,#5f9e73)
+}
+/* 容器适配层：不改任何原声明，仅在主题启用时追加覆盖。
+   只动 background / border-color / color，绝不动定位 / 尺寸 / z-index / 层级。
+   基线里 #chatCard / #miniWrap 等带 !important，故此处颜色声明同样加 !important。 */
+html[data-qm-theme]{background:var(--qm-surface-0,#0b0f12)!important}
+html[data-qm-theme] body{background:var(--qm-surface-0,#0e1114)!important;color:var(--qm-ink,#d6d2c6)!important}
+html[data-qm-theme] .card,html[data-qm-theme] .mbox,html[data-qm-theme] #login,
+html[data-qm-theme] #mBody,html[data-qm-theme] .tpanel,html[data-qm-theme] .bcard,
+html[data-qm-theme] .res,html[data-qm-theme] #chatCard,html[data-qm-theme] #miniWrap,
+html[data-qm-theme] #tilebar,html[data-qm-theme] #fightCard,html[data-qm-theme] #fightCard>h2,
+html[data-qm-theme] .st-panel,html[data-qm-theme] .st-exchange,html[data-qm-theme] .st-modal{
+  background:var(--qm-surface-1,#181c1f)!important;
+  border-color:var(--qm-line,#2a3034)!important;
+  color:var(--qm-ink,#d6d2c6)!important
+}
+html[data-qm-theme] input,html[data-qm-theme] select,html[data-qm-theme] #track{
+  background:var(--qm-surface-2,#101316)!important;
+  border-color:var(--qm-line,#2a3034)!important;
+  color:var(--qm-ink,#d6d2c6)!important
+}
+/* 地形色桥接：把 15 类 .tile.* 硬编码色提升为令牌。
+   canvas 绘制（小地图 / 战斗动画）不走 CSS，由 qm:theme 事件 + QM_THEME.palette() 交给 JS 层自行重绘。 */
+html[data-qm-theme] #mapGrid .tile,html[data-qm-theme] .tile{background:var(--qm-tile-base-bg,#161b1d)!important;border-color:var(--qm-tile-base-line,#262d30)!important;color:var(--qm-tile-base-ink,#86837c)!important}
+html[data-qm-theme] #mapGrid .tile.blank,html[data-qm-theme] .tile.blank{background:var(--qm-tile-blank-bg,#101316)!important;border-color:var(--qm-tile-blank-line,#181d20)!important;color:var(--qm-tile-blank-ink,#1e2426)!important}
+html[data-qm-theme] #mapGrid .tile.road,html[data-qm-theme] .tile.road{background:var(--qm-tile-road-bg,#22262a)!important;border-color:var(--qm-tile-road-line,#3a4145)!important;color:var(--qm-tile-road-ink,#b9c2c6)!important}
+html[data-qm-theme] #mapGrid .tile.func,html[data-qm-theme] .tile.func{background:var(--qm-tile-func-bg,#242822)!important;border-color:var(--qm-tile-func-line,#5a5136)!important;color:var(--qm-tile-func-ink,#b99a5b)!important}
+html[data-qm-theme] #mapGrid .tile.danger,html[data-qm-theme] .tile.danger{background:var(--qm-tile-danger-bg,#4a2320)!important;border-color:var(--qm-tile-danger-line,#8a3f37)!important;color:var(--qm-tile-danger-ink,#e4b3a8)!important}
+html[data-qm-theme] #mapGrid .tile.deep,html[data-qm-theme] .tile.deep{background:var(--qm-tile-deep-bg,#2c1013)!important;border-color:var(--qm-tile-deep-line,#6b2028)!important;color:var(--qm-tile-deep-ink,#e0a0a8)!important}
+html[data-qm-theme] #mapGrid .tile.place,html[data-qm-theme] .tile.place{background:var(--qm-tile-place-bg,#18282b)!important;border-color:var(--qm-tile-place-line,#3a6b70)!important;color:var(--qm-tile-place-ink,#a8d8dc)!important}
+html[data-qm-theme] #mapGrid .tile.river,html[data-qm-theme] .tile.river{background:var(--qm-tile-river-bg,#102b3d)!important;border-color:var(--qm-tile-river-line,#2b6a94)!important;color:var(--qm-tile-river-ink,#8fc8ec)!important}
+html[data-qm-theme] #mapGrid .tile.bridge,html[data-qm-theme] .tile.bridge{background:var(--qm-tile-bridge-bg,#4a3c1d)!important;border-color:var(--qm-tile-bridge-line,#b58a2a)!important;color:var(--qm-tile-bridge-ink,#ffd98a)!important}
+html[data-qm-theme] #mapGrid .tile.wade,html[data-qm-theme] .tile.wade{background:var(--qm-tile-wade-bg,#173044)!important;border-color:var(--qm-tile-wade-line,#4a8fb4)!important;color:var(--qm-tile-wade-ink,#a8d8dc)!important}
+html[data-qm-theme] #mapGrid .tile.wall,html[data-qm-theme] .tile.wall{background:var(--qm-tile-wall-bg,#1b1d1f)!important;border-color:var(--qm-tile-wall-line,#33383c)!important;color:var(--qm-tile-wall-ink,#52585c)!important}
+html[data-qm-theme] #mapGrid .tile.grass,html[data-qm-theme] .tile.grass{background:var(--qm-tile-grass-bg,#1b241d)!important;border-color:var(--qm-tile-grass-line,#33402f)!important;color:var(--qm-tile-grass-ink,#93a88d)!important}
+html[data-qm-theme] #mapGrid .tile.rock,html[data-qm-theme] .tile.rock{background:var(--qm-tile-rock-bg,#222326)!important;border-color:var(--qm-tile-rock-line,#3d4147)!important;color:var(--qm-tile-rock-ink,#6b7078)!important}
+html[data-qm-theme] #mapGrid .tile.me,html[data-qm-theme] .tile.me{background:var(--qm-tile-me-bg,#33382a)!important;border-color:var(--qm-tile-me-line,#b99a5b)!important;color:var(--qm-tile-me-ink,#e8d9a8)!important}
+html[data-qm-theme] #mapGrid .tile.task,html[data-qm-theme] .tile.task{background:var(--qm-tile-task-bg,#3a3218)!important;border-color:var(--qm-tile-task-line,#b99a5b)!important;color:var(--qm-tile-task-ink,#f0d68a)!important}
+/* 立绘与插画保真：主题不新增任何滤镜 / 混色。
+   注意：基线对立绘自带 brightness(1.12) contrast(1.04) 微调，这里绝不能全局
+   清 filter（会把原有微调一起抹掉）。只对显式标 data-qm-no-tint 的资源兜底。 */
+html[data-qm-theme] img[data-qm-no-tint],html[data-qm-theme] canvas[data-qm-no-tint]{filter:none!important;mix-blend-mode:normal!important}
+/* 切换器（默认不挂载；由 QM_THEME.mount(el) 显式注入） */
+.qm-theme-switch{position:fixed;right:8px;top:8px;z-index:2147483000;
+  display:flex;gap:4px;padding:5px 6px;border-radius:8px;
+  background:var(--qm-surface-1,#181c1f);border:1px solid var(--qm-line,#2a3034);
+  box-shadow:var(--qm-shadow,0 2px 12px rgba(0,0,0,.45));font:11px/1.4 var(--qm-font-ui,inherit)}
+.qm-theme-switch .qm-theme-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:-1px}
+.qm-theme-switch button{cursor:pointer;border:1px solid var(--qm-line,#2a3034);
+  background:var(--qm-surface-2,#101316);color:var(--qm-ink,#d6d2c6);
+  padding:3px 8px;border-radius:var(--qm-radius,6px);font:inherit;white-space:nowrap}
+.qm-theme-switch button[aria-pressed="true"]{border-color:var(--qm-accent,#b99a5b);
+  color:var(--qm-accent-hi,#e8c56a);box-shadow:0 0 0 1px var(--qm-glow,rgba(185,154,91,.35)) inset}
+.qm-theme-switch .qm-theme-label{color:var(--qm-ink-dim,#86837c);padding:2px 4px;align-self:center}
+/* ===== QM_THEME_FRAMEWORK_END ===== */

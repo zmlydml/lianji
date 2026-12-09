@@ -1,14 +1,26 @@
 {
   "v": 1,
-  "note": "D 档 / 6b 内置 assets 确定性规则基线；主防线是 APK 签名指纹，热更文件另由 RSA 链保证",
+  "note": "D 档 / 6b 内置 assets 确定性规则基线；v0.2.0 起把 UI 主资源（client.html / 185 格雪碧图 / BUILD_ID）一并纳入，主防线仍是 APK 签名指纹，热更文件另由 RSA 链保证",
   "files": [
     {
       "path": "engine.js",
-      "sha256": "121ec2fa8688453473a4319b2907d0bab4e96f483307885181c08a26d8eb804e"
+      "sha256": "92b13a47e22be389dc4e769234506d69b2b20c0e5afa2d373d94a41694079b8f"
     },
     {
       "path": "自创蛊_算法.js",
       "sha256": "86eab9df838f9995923f147f03bdb90387d0c950ea17ce93b710bc3341d00988"
+    },
+    {
+      "path": "client.html",
+      "sha256": "370f96969064f70566b28811caf44db5d41d30681c42c416f017b90c3d75c081"
+    },
+    {
+      "path": "qm_tiles_pixel.png",
+      "sha256": "5b61bc50931155b93aa29be360be3cd8e6071808cff678d6498327ae91babaa3"
+    },
+    {
+      "path": "BUILD_ID.json",
+      "sha256": "e404ca58371f247329a3911942b323580bae33e3780e5d9e029225905cb713c5"
     }
   ]
 }

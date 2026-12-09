@@ -3128,6 +3128,7 @@ function serve(req, res) {
   }
   if (u.startsWith('/admin/')) return adminRoute(req, res, u);
   if (u === '/' || u === '/client.html') u = '/server/client.html';
+  if (/^\/lh_[A-Za-z0-9_]+\.png$/.test(u)) u = '/server' + u;
   if (!publicAllowed(u) || u.includes('..')) { res.writeHead(403); return res.end('forbidden'); }
   // 热更新文件落在 ROOT/hotfix/（两级目录设计不变：ROOT=/opt/qms，server/ 是子目录）
   const isHotfix = u.startsWith('/hotfix/');

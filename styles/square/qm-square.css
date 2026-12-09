@@ -1,0 +1,79 @@
+/* 地块方格层 qm-square/1.1：64×64 固定，13×13 全保留，
+   格与格紧贴（gap:0 + 列宽=格宽），边缘裁半格。
+   基线里 aspect-ratio 被 6 处 !important 覆盖（1.35→1.42→1.9→2.3→auto），
+   故用 html[data-qm-square] 提升特异性并放在所有艺术层之后。 */
+html[data-qm-square] #mapGrid{
+  --qm-sq-size:64px;
+  /* 边缘装饰半格用绝对定位，containing block 必须落在 #mapGrid 自己身上 */
+  position:relative !important;
+  /* clip 而非 hidden：hidden 的容器仍可被 JS 设置 scrollTop 滚走，
+     一旦游戏里有「滚到玩家」逻辑，半格裁切就会被破坏。clip 完全不可滚。 */
+  overflow:hidden !important;
+  overflow:clip !important;
+  /* 关键：列宽必须等于格宽。用 1fr 铺满 944px 时每列 72.7px，
+     而格固定 64px 居中 → 相邻格之间漏出 8.7px 缝。 */
+  grid-template-columns:repeat(13,var(--qm-sq-size)) !important;
+  grid-template-rows:repeat(13,var(--qm-sq-size)) !important;
+  grid-auto-rows:var(--qm-sq-size) !important;
+  align-content:center !important;
+  justify-content:center !important;
+  gap:0 !important;
+  padding:0 !important;
+}
+html[data-qm-square] #mapGrid .tile{
+  width:var(--qm-sq-size) !important;
+  max-width:var(--qm-sq-size) !important;
+  height:var(--qm-sq-size) !important;
+  min-height:0 !important;
+  aspect-ratio:1/1 !important;
+  justify-self:stretch !important;
+  align-self:stretch !important;
+  font-size:9px !important;
+  padding:1px !important;
+  line-height:1.2 !important;
+  overflow:hidden !important;
+  /* 圆角会在紧贴的格子之间挖出小三角缝，贴在一起时归零 */
+  border-radius:0 !important;
+}
+/* ---- 第 8 轮：左右边缘的「不完整图格」 ----
+   装饰节点带 .tile 类（自动继承全部地形贴图/边框/文字样式），
+   但 position:absolute 不参与 grid 自动放置，因此 169 个真实格的
+   行列映射与紧贴关系一点不变。pointer-events:none 保证点击穿透。 */
+html[data-qm-square] #mapGrid .tile[data-qm-sq-deco]{
+  position:absolute !important;
+  width:var(--qm-sq-size) !important;
+  max-width:none !important;
+  height:var(--qm-sq-size) !important;
+  min-height:0 !important;
+  aspect-ratio:1/1 !important;
+  justify-self:auto !important;
+  align-self:auto !important;
+  grid-column:auto !important;
+  grid-row:auto !important;
+  pointer-events:none !important;
+  border-radius:0 !important;
+  z-index:1 !important;
+}
+/* 前后对照开关：off 时回到第 7 轮的「两侧纯留白」 */
+html[data-qm-square][data-qm-sq-edges="off"] #mapGrid .tile[data-qm-sq-deco]{
+  display:none !important;
+}
+
+/* 贴图 2:1 → 方格：保持元素比例，上下由底色兜底（S1） */
+html[data-qm-square] #mapGrid .tile[data-qm-tile]{
+  background-size:100% auto !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+}
+/* S1b 对照开关：按高度铺满、左右裁掉（贴图不完整但格填满） */
+html[data-qm-square][data-qm-sq-fit="cover"] #mapGrid .tile[data-qm-tile]{
+  background-size:auto 100% !important;
+}
+
+/* 小屏：等比一半，保住约 8 行视野；强制 64 版由 data-qm-sq-small="64" 切换 */
+@media (max-width:900px){
+  html[data-qm-square] #mapGrid{--qm-sq-size:32px}
+  html[data-qm-square] #mapGrid .tile{font-size:7px !important;padding:0 !important}
+}
+html[data-qm-square][data-qm-sq-small="64"] #mapGrid{--qm-sq-size:64px !important}
+html[data-qm-square][data-qm-sq-small="64"] #mapGrid .tile{font-size:9px !important}

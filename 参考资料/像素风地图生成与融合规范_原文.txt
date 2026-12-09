@@ -1,0 +1,66 @@
+蛊真人同人 · 像素风地图生成与融合规范
+========================================
+
+【核心原则：不要指望AI画融合】
+1. 绝对不要让 AI 直接生成一张“边缘融合好”的完整大图。AI 不懂网格逻辑，拼接必然错位。
+2. 正确流程：用 AI 生成“正方形基础底材” + “边缘过渡单格” -> 游戏代码自动拼接。
+3. 生成像素图必须强调整体性：pixel art, 16-bit, top-down view (俯视角), game asset (游戏资产)。
+4. 像素风禁用任何“羽化、模糊、平滑过渡”，边缘融合必须用“抖动 (Dithering)”或“像素点过渡”。
+
+
+【模块一：基础底材提示词（用于铺满全图）】
+提示词结构：Pixel art + 16-bit + 俯视角 + 无缝纹理 + 风格 + 具体材质 + 尺寸
+
+1. 暗黑草地（基础款）：
+Pixel art, 16-bit, top-down view, seamless texture, dark xianxia style, desaturated dark green grass, withered leaves, small pixel clusters, no text, game asset, 64x64
+
+2. 暗色石板路（基础款）：
+Pixel art, 16-bit, top-down view, seamless texture, dark xianxia style, dark grey cracked stone road, faint moss in cracks, edge shadow, no text, game asset, 64x64
+
+3. 枯败竹林（地形障碍）：
+Pixel art, 16-bit, top-down view, seamless texture, dark xianxia style, dark teal bamboo forest, dried leaves, eerie vibe, small pixel details, no text, game asset, 64x64
+
+*注：出图后，截取/缩放为严格的 64x64 正方形正方形。如果是生图软件，建议先生成 512x512 再等比例缩小到 64x64 以保证边缘锐利。
+
+
+【模块二：边缘过渡/融合提示词（用于拼接）】
+像素风不做平滑融合，用像素块的参差来做边缘。
+
+1. 草丛向石板路过渡（带透明底）：
+Pixel art, 16-bit, top-down view, game tile, dark xianxia style, grass transitioning into stone road on the right edge, dithering effect, pixel perfect, transparent background, 64x64
+
+2. 石板路的边缘（不规则外轮廓）：
+Pixel art, 16-bit, top-down view, game tile, dark xianxia style, stone road tile with irregular jagged grass edge, dithering, transparent background, 64x64
+
+*注：AI 生成透明底有难度，可在提示词中加入 `solid green screen background` (纯绿幕背景)，后期在 PS/抠图软件中用魔棒一键抠除，导出 PNG 格式。
+
+
+【模块三：前端/引擎代码必看（防糊核心）】
+图片再高清，如果不加这句代码，在手机高分屏上依然会糊成马赛克。
+
+CSS 必须添加：
+.tile-image {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated; /* 强制浏览器按像素点锐利放大，禁止模糊 */
+  image-rendering: crisp-edges; /* 兼容火狐等 */
+}
+
+
+【模块四：最省力的“代码端取巧融合法”（极度推荐）】
+如果没有精力做复杂的 48 种 Autotile 边缘拼接，用代码叠加法可以低成本实现融合效果。
+
+步骤 1（打底）：先把整个地图铺满暗黑色的草地（基础格）。
+步骤 2（叠加）：把“路”以 稍微小一圈（比如 60x60）的图片，居中覆盖在 64x64 的草地上面。
+步骤 3（加阴影 - 绝杀）：在“路”的 CSS 里加上一圈内阴影：box-shadow: inset 0 0 4px #000; 
+（让路的边缘出现一圈暗色像素阴影，视觉上立刻产生边缘贴合感）。
+步骤 4（加噪点）：在路的边缘随机放置 1-2 个像素点的“杂草”或“碎石”（用单独的小图或 CSS 伪元素随机渲染在格子四周）。
+
+视觉效果：看起来像草地和路完美融合，且只用了两张 64x64 的图，极大减少工作量！
+
+
+【模块五：AI生图与裁切工作流建议】
+1. 用 AI 生成 1:1 的高清材质图（如 1024x1024），不要直接在 AI 里选 64x64（会糊成一团）。
+2. 将生成的高清图缩放/裁切至 64x64 像素，观察其在 64x64 下的像素分布。
+3. 使用 `image-rendering: pixelated;` 在游戏引擎中放大显示，测试手机端效果。
+4. 准备 2-3 张草地的不同变体（比如一张带枯叶，一张带石头），代码里随机分配给草地格子，增加地图层次感。
